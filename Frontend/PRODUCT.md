@@ -10,7 +10,7 @@ web
 
 - **Frontend (fixed by `AGENTS.md`):** React + Vite + TypeScript, Tailwind CSS, shadcn/ui, react-icons, Redux Toolkit. Reference patterns also use TanStack Query for server state, React Router v7 config routes/guards, Formik + Yup, i18next + react-i18next, Framer Motion, Sonner, Chart.js, Axios with `withCredentials: true`.
 - **Backend (fixed by `AGENTS.md`):** ASP.NET Core REST API, EF Core, ASP.NET Core Identity, Redis, FluentValidation, MediatR. Dependency direction `Api -> Application -> Domain <- Infrastructure`; Clean Architecture / CQRS patterns from the reference repo. xUnit unit tests; no test project or scaffold exists yet.
-- **Source of truth:** `Docs/Final BRD.md` (BRD v3.0) and `Docs/PRD.md` (draft PRD v1.0). BRD wins on conflict. Both are pending client approval.
+- **Source of truth:** `Docs/BRD.md` (BRD v3.0) and `Docs/PRD.md` (draft PRD v1.0). BRD wins on conflict. Both are pending client approval.
 - **Repository state:** Greenfield. `Frontend/` is scaffolded (see `Frontend/README.md`) with no feature screens yet. `Backend/` and test projects do not exist yet; no CI yet.
 
 ## Users
@@ -59,10 +59,10 @@ A single Egypt-focused platform replacing fragmented physical-branch, phone, and
 
 ## Evidence on Hand
 
-- `Docs/Final BRD.md` — BRD v3.0, "Final Review – Pending Client Approval", market/currency/languages Egypt/EGP/Arabic & English, 30 sections.
+- `Docs/BRD.md` — BRD v3.0, "Final Review – Pending Client Approval", market/currency/languages Egypt/EGP/Arabic & English, 30 sections.
 - `Docs/PRD.md` — PRD v1.0 draft derived from BRD v3.0, 19 epics, user stories with acceptance criteria, `BR-01`–`BR-22`, open decisions §14.
-- `Docs/BRD Final arabic.pdf`, `Docs/PRD arabic.pdf` — Arabic PDF versions.
-- **Absences:** no code, no scaffold, no tests, no brand assets, no product catalog or pricing data, no imagery, no real content. Prototypes must use clearly labeled placeholder data and must not fabricate claims, testimonials, or benchmarks.
+- `Docs/BRD Arabic.pdf`, `Docs/PRD arabic.pdf` — Arabic PDF versions.
+- **Absences:** no feature screens or backend code, no tests, no brand assets, no product catalog or pricing data, no imagery, no real content. Prototypes must use clearly labeled placeholder data and must not fabricate claims, testimonials, or benchmarks.
 
 ## Product Principles
 

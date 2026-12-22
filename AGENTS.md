@@ -4,7 +4,7 @@
 - Greenfield full-stack repo: `Frontend/` is scaffolded with dependencies installed (`package-lock.json`), but has no feature screens yet. `Backend/` and test projects are not scaffolded yet; there are no CI configs or backend runnable commands. Do not invent build/test commands—add verified ones here as scaffolding defines them.
 - Verified frontend commands (run inside `Frontend/`): `npm run dev`, `npm run build` (`tsc -b && vite build`), `npm run lint` (oxlint), `npm run preview`.
 - Frontend stack versions verified in `Frontend/package.json`: React 19, Vite 8, TypeScript 7, Tailwind CSS v4 via `@tailwindcss/vite` (CSS-first in `src/index.css`, no `tailwind.config.js`), shadcn/ui (`radix-nova`, RTL enabled in `components.json`), Redux Toolkit + React Redux (`src/store`), react-icons. TypeScript 7 rejects `baseUrl`; the `@/` alias is configured via `paths` only in `tsconfig.app.json` and `vite.config.ts`.
-- Requirements source: `Docs/Final BRD.md` (BRD v3.0, upstream) and `Docs/PRD.md` (draft derived from BRD v3.0). If they conflict, follow the BRD and flag the PRD mismatch.
+- Requirements source: `Docs/BRD.md` (BRD v3.0, upstream) and `Docs/PRD.md` (draft derived from BRD v3.0). If they conflict, follow the BRD and flag the PRD mismatch.
 - Both documents are pending client approval. PRD §14 lists open product decisions (thresholds, permission catalogue, formulas, promotion stacking, etc.); ask rather than treating guesses as approved requirements.
 - Product scope: Egypt-only computer hardware/accessories commerce and operations platform (storefront, admin/employee workspace, B2B), EGP, Arabic + English/RTL, Paymob card payments, simulated Bosta shipping, multiple warehouses, branch sales, reports, and audit history.
 
