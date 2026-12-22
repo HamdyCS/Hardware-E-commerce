@@ -1,7 +1,9 @@
 # AGENTS.md
 
 ## Repository state
-- Greenfield full-stack repo: only `Docs/` exists today. `Frontend/` and `Backend/` are not scaffolded yet; there are no manifests, CI, tests, or runnable commands. Do not invent build/test commands—add verified ones here once scaffolding defines them.
+- Greenfield full-stack repo: `Frontend/` is scaffolded with dependencies installed (`package-lock.json`), but has no feature screens yet. `Backend/` and test projects are not scaffolded yet; there are no CI configs or backend runnable commands. Do not invent build/test commands—add verified ones here as scaffolding defines them.
+- Verified frontend commands (run inside `Frontend/`): `npm run dev`, `npm run build` (`tsc -b && vite build`), `npm run lint` (oxlint), `npm run preview`.
+- Frontend stack versions verified in `Frontend/package.json`: React 19, Vite 8, TypeScript 7, Tailwind CSS v4 via `@tailwindcss/vite` (CSS-first in `src/index.css`, no `tailwind.config.js`), shadcn/ui (`radix-nova`, RTL enabled in `components.json`), Redux Toolkit + React Redux (`src/store`), react-icons. TypeScript 7 rejects `baseUrl`; the `@/` alias is configured via `paths` only in `tsconfig.app.json` and `vite.config.ts`.
 - Requirements source: `Docs/Final BRD.md` (BRD v3.0, upstream) and `Docs/PRD.md` (draft derived from BRD v3.0). If they conflict, follow the BRD and flag the PRD mismatch.
 - Both documents are pending client approval. PRD §14 lists open product decisions (thresholds, permission catalogue, formulas, promotion stacking, etc.); ask rather than treating guesses as approved requirements.
 - Product scope: Egypt-only computer hardware/accessories commerce and operations platform (storefront, admin/employee workspace, B2B), EGP, Arabic + English/RTL, Paymob card payments, simulated Bosta shipping, multiple warehouses, branch sales, reports, and audit history.
@@ -9,7 +11,7 @@
 ## Mandatory prototype gate
 - NEVER implement a new feature before a standalone HTML prototype has been accepted by the user. Production frontend/backend code starts only after explicit UI/UX approval.
 - This gate applies to every feature; if a feature appears to have no UI, confirm the prototype requirement with the user before coding.
-- Store prototypes at `Prototypes/<feature-slug>.html`, never inside `Frontend/`. Each prototype must open directly in a browser (no build step) and show the real flow plus relevant states: mobile/tablet/desktop, `en` and `ar` RTL for customer-facing screens, loading, empty, error, and permission-restricted states.
+- Store prototypes at `Frontend/Prototypes/<feature-slug>.html` (with supporting assets under `Frontend/Prototypes/assets/`), never inside `Frontend/src/` or production app code. Each prototype must open directly in a browser (no build step) and show the real flow plus relevant states: mobile/tablet/desktop, `en` and `ar` RTL for customer-facing screens, loading, empty, error, and permission-restricted states. Product brief and design system live at `Frontend/PRODUCT.md` and `Frontend/DESIGN.md`.
 - After delivering a prototype, stop and wait for approval or requested changes before editing app code.
 - Use Impeccable for design (https://impeccable.style, https://github.com/pbakaus/impeccable); load its skill if available. Do not fall back to generic/template visual style.
 

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#171512">
+<title>HardwareEG — Computer parts, delivered across Egypt</title>
+<link rel="stylesheet" href="assets/storefront-homepage.css">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('heg-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', (saved === 'dark' || saved === 'light') ? saved : (prefersDark ? 'dark' : 'light'));
+    } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to catalogue</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.2 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6.1"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.4 3.2 7.6 7.5 9 4.3-1.4 7.5-4.6 7.5-9V6z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9z"/><path d="m3.5 7.5 8.5 4.5 8.5-4.5M12 12v9"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 13h9.4l.8-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 20h18z"/><path d="M12 10v4.5M12 17.5v.2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.5 4.5l1.6 1.6M17.9 17.9l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.5 19.5l1.6-1.6M17.9 6.1l1.6-1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6z"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <span class="topbar-msg"><svg class="ic"><use href="#i-truck"/></svg><span data-i18n="announce">Free delivery over EGP 5,000 · Egypt only · Prices in EGP</span></span>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language to Arabic">
+      <svg class="ic"><use href="#i-globe"/></svg><span id="langLabel">العربية</span>
+    </button>
+  </div>
+</div>
+
+<header class="site-header" id="top">
+  <div class="wrap nav-row">
+    <a class="logo" href="#top" aria-label="HardwareEG home" data-i18n-attr="aria-label:home.aria">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h2.4v6.2h5.2V4H17v16h-2.4v-6.8H9.4V20H7z" fill="currentColor"/></svg></span>
+      <span>Hardware<span class="logo-accent">EG</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary" data-i18n-attr="aria-label:nav.primary">
+      <button type="button" class="nav-link" data-nav="categories" data-i18n="nav.categories">Categories</button>
+      <button type="button" class="nav-link" data-nav="builds" data-i18n="nav.builds">Builds</button>
+      <button type="button" class="nav-link" data-nav="offers" data-i18n="nav.offers">Offers</button>
+      <button type="button" class="nav-link" data-nav="b2b" data-i18n="nav.b2b">B2B</button>
+      <button type="button" class="nav-link" data-nav="support" data-i18n="nav.support">Support</button>
+    </nav>
+    <form class="nav-search" id="searchForm" role="search" autocomplete="off">
+      <label class="sr-only" for="searchInput" data-i18n="search.label">Search products</label>
+      <input id="searchInput" name="q" type="search" placeholder="Search parts, models, sockets…" data-i18n-attr="placeholder:search.placeholder" aria-describedby="searchHint" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" aria-haspopup="listbox">
+      <span class="sr-only" id="searchHint" data-i18n="search.hint">Press Enter to see all results</span>
+      <button type="submit" id="searchSubmit" aria-label="Search" data-i18n-attr="aria-label:search.button"><svg class="ic"><use href="#i-search"/></svg><span data-i18n="search.button">Search</span></button>
+      <div class="suggest" id="suggest" hidden></div>
+    </form>
+    <div class="nav-actions">
+      <button type="button" class="icon-btn" id="accountBtn" aria-haspopup="dialog">
+        <svg class="ic"><use href="#i-user"/></svg><span id="accountLabel" data-i18n="nav.signin">Sign in</span>
+      </button>
+      <button type="button" class="icon-btn cart-btn" id="cartBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="cartDrawer">
+        <svg class="ic"><use href="#i-cart"/></svg><span data-i18n="nav.cart">Cart</span><span class="cart-count num" id="cartCount">2</span>
+      </button>
+      <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-label="Switch to dark mode">
+        <span class="theme-ic-wrap" aria-hidden="true">
+          <svg class="ic theme-ic theme-ic-moon"><use href="#i-moon"/></svg>
+          <svg class="ic theme-ic theme-ic-sun"><use href="#i-sun"/></svg>
+        </span>
+        <span class="theme-label" id="themeLabel">Dark</span>
+      </button>
+      <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <svg class="ic"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <div class="wrap mobile-menu-in">
+      <button type="button" class="m-link" data-nav="categories" data-i18n="nav.categories">Categories</button>
+      <button type="button" class="m-link" data-nav="builds" data-i18n="nav.builds">Builds</button>
+      <button type="button" class="m-link" data-nav="offers" data-i18n="nav.offers">Offers</button>
+      <button type="button" class="m-link" data-nav="b2b" data-i18n="nav.b2b">B2B portal</button>
+      <button type="button" class="m-link" data-nav="support" data-i18n="nav.support">Support</button>
+      <button type="button" class="m-link" id="menuThemeBtn" data-theme-toggle>
+        <span data-i18n="menu.theme">Appearance</span>
+        <span class="m-theme-val" id="menuThemeVal">Dark</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="proto-alert" id="errorBanner" role="alert" hidden>
+      <div class="proto-alert-ic"><svg class="ic"><use href="#i-alert"/></svg></div>
+      <div class="proto-alert-copy">
+        <strong data-i18n="state.error.title">We couldn't load the catalogue</strong>
+        <span data-i18n="state.error.body">Check your connection and try again. Your cart is safe.</span>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="retryBtn" data-i18n="state.retry">Try again</button>
+    </div>
+
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <h1 id="heroTitle" data-i18n="hero.title">Computer parts, delivered across Egypt</h1>
+        <p data-i18n="hero.body">Shop graphics cards, processors, RAM, storage and accessories with clear prices in EGP and stock you can trust.</p>
+        <div class="hero-cta">
+          <button type="button" class="btn btn-primary" id="heroShop" data-i18n="hero.shop">Shop all products</button>
+          <button type="button" class="btn btn-ghost" id="heroBuild" data-i18n="hero.build">Build a PC</button>
+        </div>
+        <p class="hero-note"><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="hero.note">Stock is tracked per warehouse: Available vs Reserved, with Cairo fulfilled first.</span></p>
+      </div>
+      <div class="hero-visual" id="heroVisual"></div>
+    </section>
+
+    <section class="cat-section" id="categories" aria-labelledby="catTitle">
+      <div class="section-head compact">
+        <h2 id="catTitle" data-i18n="cats.title">Shop by category</h2>
+        <span class="head-note" data-i18n="cats.note">Live availability across 4 warehouses · synthetic demo data</span>
+      </div>
+      <div class="cats" id="catsGrid"></div>
+      <div class="more-cats" id="moreCats"></div>
+    </section>
+
+    <section class="results" id="results" aria-labelledby="resultsTitle" hidden>
+      <div class="section-head">
+        <div>
+          <h2 id="resultsTitle" tabindex="-1" data-i18n="results.title">Search results</h2>
+          <p class="results-sub" id="resultsSub"></p>
+        </div>
+        <button type="button" class="link-btn" id="clearSearch" data-i18n="results.clear">Clear search</button>
+      </div>
+      <div class="product-grid" id="resultsGrid"></div>
+    </section>
+
+    <section class="shelf" id="bestSellers" aria-labelledby="bestTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="bestTitle" data-i18n="best.title">Best sellers</h2>
+          <p class="section-sub" data-i18n="best.sub">Ranked by synthetic demo order volume this week.</p>
+        </div>
+        <button type="button" class="link-btn" data-nav="categories"><span data-i18n="best.all">View all products</span><svg class="ic arrow-ic"><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="product-grid" id="bestGrid"></div>
+    </section>
+
+    <section class="shelf" id="featured" aria-labelledby="featTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="featTitle" data-i18n="feat.title">Featured products</h2>
+          <p class="section-sub" data-i18n="feat.sub">Hand-picked parts with per-warehouse stock shown up front.</p>
+        </div>
+      </div>
+      <div class="product-grid" id="featGrid"></div>
+    </section>
+
+    <section class="shelf" id="newArrivals" aria-labelledby="newTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="newTitle" data-i18n="new.title">New arrivals</h2>
+          <p class="section-sub" data-i18n="new.sub">Recently added to the synthetic demo catalogue.</p>
+        </div>
+      </div>
+      <div class="product-grid" id="newGrid"></div>
+    </section>
+
+    <section class="shelf" id="offers" aria-labelledby="offersTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="offersTitle" data-i18n="offers.title">Bundle offers</h2>
+          <p class="section-sub" data-i18n="offers.sub">Build-ready bundles with the regular price struck through.</p>
+        </div>
+      </div>
+      <div class="offer-grid" id="offersGrid"></div>
+    </section>
+
+    <section class="shelf" id="builds" aria-labelledby="buildsTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="buildsTitle" data-i18n="builds.title">Gaming builds</h2>
+          <p class="section-sub" data-i18n="builds.sub">Predefined configurations shown as bills of materials with combined totals.</p>
+        </div>
+      </div>
+      <div class="build-grid" id="buildsGrid"></div>
+    </section>
+
+    <section class="shelf" id="brands" aria-labelledby="brandsTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="brandsTitle" data-i18n="brands.title">Shop by brand</h2>
+          <p class="section-sub" data-i18n="brands.sub">Part counts in the synthetic demo catalogue.</p>
+        </div>
+      </div>
+      <div class="brand-grid" id="brandsGrid"></div>
+    </section>
+
+    <section class="shelf recently" id="recently" aria-labelledby="recentTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="recentTitle" data-i18n="recent.title">Recently viewed</h2>
+          <p class="section-sub" data-i18n="recent.sub">Parts you open in this demo appear here.</p>
+        </div>
+        <button type="button" class="link-btn" id="clearRecent" data-i18n="recent.clear" hidden>Clear</button>
+      </div>
+      <div class="recent-grid" id="recentGrid"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="foot-brand">
+      <a class="logo footer-logo" href="#top" aria-label="HardwareEG home" data-i18n-attr="aria-label:home.aria">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h2.4v6.2h5.2V4H17v16h-2.4v-6.8H9.4V20H7z" fill="currentColor"/></svg></span>
+        <span>Hardware<span class="logo-accent">EG</span></span>
+      </a>
+      <p data-i18n="footer.about">Egypt-focused computer hardware and accessories storefront. Bilingual, EGP-priced, with per-warehouse stock.</p>
+      <div class="foot-meta">
+        <span><svg class="ic"><use href="#i-pin"/></svg><span data-i18n="footer.egypt">Egypt only · EGP</span></span>
+        <span><svg class="ic"><use href="#i-truck"/></svg><span data-i18n="footer.ship">Simulated Bosta shipping</span></span>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h3 data-i18n="footer.shop">Shop</h3>
+      <button type="button" data-nav="categories" data-i18n="nav.categories">Categories</button>
+      <button type="button" data-nav="offers" data-i18n="nav.offers">Offers</button>
+      <button type="button" data-nav="builds" data-i18n="nav.builds">Gaming builds</button>
+      <button type="button" data-nav="brands" data-i18n="brands.title">Shop by brand</button>
+    </div>
+    <div class="foot-col">
+      <h3 data-i18n="footer.account">Account</h3>
+      <button type="button" id="footSignin" data-i18n="nav.signin">Sign in</button>
+      <button type="button" data-nav="b2b" data-i18n="nav.b2b">B2B portal</button>
+      <button type="button" id="footCart" data-i18n="nav.cart">Cart</button>
+      <span class="foot-static" data-i18n="footer.installments">Installments for approved business accounts only</span>
+    </div>
+    <div class="foot-col">
+      <h3 data-i18n="footer.help">Help</h3>
+      <button type="button" data-nav="support" data-i18n="nav.support">Support</button>
+      <span class="foot-static" data-i18n="footer.hours">Sun–Thu · 10:00–18:00 Cairo time</span>
+      <span class="foot-static" data-i18n="footer.returns">Defect returns within 15 days, reviewed by support</span>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p data-i18n="footer.demo">Synthetic demo data for prototype review. Product names, prices, stock counts and offers are illustrative, not real offers.</p>
+    <p class="footer-lang">
+      <button type="button" class="lang-link" id="footLangBtn">English / العربية</button>
+      <span data-i18n="footer.prototype">© 2026 HardwareEG · Prototype v1</span>
+    </p>
+  </div>
+</footer>
+
+<!-- Cart drawer -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="drawer-head">
+    <h2 id="cartTitle" data-i18n="cart.title">Your cart</h2>
+    <button type="button" class="round-btn" id="cartClose" aria-label="Close cart" data-i18n-attr="aria-label:cart.close"><svg class="ic"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<!-- Quick view / product dialog -->
+<div class="modal-layer" id="modalLayer" hidden>
+  <div class="modal-scrim" data-close-modal></div>
+  <div class="modal" role="dialog" aria-modal="true" tabindex="-1">
+    <button type="button" class="round-btn modal-close" data-close-modal aria-label="Close dialog" data-i18n-attr="aria-label:modal.close"><svg class="ic"><use href="#i-close"/></svg></button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast-region" id="toast" role="status" aria-live="polite"></div>
+<div class="sr-only" id="srStatus" role="status" aria-live="polite"></div>
+
+<!-- Prototype state bar (review tooling, not storefront UI) -->
+<div class="proto-bar" id="protoBar">
+  <button type="button" class="proto-toggle" id="protoToggle" aria-expanded="false" aria-controls="protoPanel">
+    <span class="proto-dot"></span><span data-i18n="proto.label">Prototype states</span>
+  </button>
+  <div class="proto-panel" id="protoPanel" hidden>
+    <div class="proto-group">
+      <span class="proto-k" data-i18n="proto.page">Page</span>
+      <button type="button" data-state="loaded" class="on">Loaded</button>
+      <button type="button" data-state="loading">Loading</button>
+      <button type="button" data-state="empty">Empty</button>
+      <button type="button" data-state="error">Error</button>
+    </div>
+    <div class="proto-group">
+      <span class="proto-k" data-i18n="proto.account">Account</span>
+      <button type="button" data-account="guest" class="on">Guest</button>
+      <button type="button" data-account="signedin">Signed in</button>
+      <button type="button" data-account="b2b">B2B approved</button>
+    </div>
+    <div class="proto-group">
+      <span class="proto-k" data-i18n="proto.lang">Lang</span>
+      <button type="button" data-lang="en" class="on">EN</button>
+      <button type="button" data-lang="ar">العربية</button>
+    </div>
+    <div class="proto-group">
+      <span class="proto-k" data-i18n="proto.theme">Theme</span>
+      <button type="button" data-theme-opt="light">Light</button>
+      <button type="button" data-theme-opt="dark">Dark</button>
+    </div>
+    <p class="proto-note" data-i18n="proto.note">Synthetic demo data · use states to preview loading, empty, error, signed-in and B2B gate.</p>
+  </div>
+</div>
+
+<script src="assets/storefront-homepage.js"></script>
+</body>
+</html>
