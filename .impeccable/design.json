@@ -1,0 +1,503 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T09:14:39.942Z",
+  "title": "Design System: HardwareEG Storefront",
+  "extensions": {
+    "colorMeta": {
+      "white": {
+        "role": "neutral",
+        "displayName": "Pure Ground",
+        "canonical": "#ffffff",
+        "purpose": "Page, header, cards, drawer and modal surfaces.",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#636363",
+          "#828282",
+          "#a1a1a1",
+          "#bfbfbf",
+          "#dedede",
+          "#f2f2f2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0f172a",
+        "purpose": "Primary text, announcement bar, footer, dark button, flags, toast.",
+        "tonalRamp": [
+          "#192133",
+          "#243865",
+          "#345093",
+          "#476abd",
+          "#748ecd",
+          "#a1b3dd",
+          "#ced7ee",
+          "#eef0f7"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "#334155",
+        "purpose": "Nav links, ghost labels, table copy and secondary notes.",
+        "tonalRamp": [
+          "#1f252d",
+          "#344256",
+          "#4b5f7c",
+          "#637da1",
+          "#899cb8",
+          "#afbccf",
+          "#d6dce6",
+          "#f0f2f5"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Slate",
+        "canonical": "#5b6b82",
+        "purpose": "Helper text, placeholders, metadata and labels (darker than canon #64748b for AA on #f1f5f9).",
+        "tonalRamp": [
+          "#21252b",
+          "#394351",
+          "#526075",
+          "#6c7e98",
+          "#909eb1",
+          "#b4bdcb",
+          "#d8dde4",
+          "#f1f2f4"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline Line",
+        "canonical": "#e2e8f0",
+        "purpose": "Card, tile, input and table borders.",
+        "tonalRamp": [
+          "#1d252f",
+          "#2f425b",
+          "#445f83",
+          "#5a7caa",
+          "#839cbf",
+          "#abbcd4",
+          "#d3dce8",
+          "#eff2f5"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Line",
+        "canonical": "#cbd5e1",
+        "purpose": "Ghost/input borders, dashed empty states, static separators.",
+        "tonalRamp": [
+          "#1f262e",
+          "#324357",
+          "#49617e",
+          "#617fa4",
+          "#879eba",
+          "#aebed0",
+          "#d5dde7",
+          "#f0f2f5"
+        ]
+      },
+      "blue": {
+        "role": "primary",
+        "displayName": "Action Blue",
+        "canonical": "#2563eb",
+        "purpose": "Primary buttons, Add to cart, links, focus ring, count badge, stock bars.",
+        "tonalRamp": [
+          "#0f1e3d",
+          "#0c2f7e",
+          "#1145b6",
+          "#1a5bea",
+          "#5283ef",
+          "#8aabf4",
+          "#c2d4f9",
+          "#ebeffa"
+        ]
+      },
+      "blue-deep": {
+        "role": "primary",
+        "displayName": "Deep Action Blue",
+        "canonical": "#1d4ed8",
+        "purpose": "Hover of blue controls and links; text on blue-soft tints.",
+        "tonalRamp": [
+          "#111c3b",
+          "#102c79",
+          "#183faf",
+          "#2355e1",
+          "#597ee9",
+          "#8fa8f0",
+          "#c5d2f7",
+          "#ebeff9"
+        ]
+      },
+      "blue-soft": {
+        "role": "primary",
+        "displayName": "Blue Soft",
+        "canonical": "#dbeafe",
+        "purpose": "Tinted pills and tags; focus ring tint.",
+        "tonalRamp": [
+          "#0c2340",
+          "#043c86",
+          "#0556c2",
+          "#0c71f8",
+          "#4794fa",
+          "#83b7fc",
+          "#bed9fd",
+          "#eaf1fb"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Soft Panel",
+        "canonical": "#f1f5f9",
+        "purpose": "Hero ground, thumbnails, icon tiles, search field, skeletons.",
+        "tonalRamp": [
+          "#1b2631",
+          "#294560",
+          "#3c638b",
+          "#5082b4",
+          "#7ba1c6",
+          "#a6bfd9",
+          "#d1deeb",
+          "#eff2f6"
+        ]
+      },
+      "soft-2": {
+        "role": "neutral",
+        "displayName": "Soft Panel 2",
+        "canonical": "#f8fafc",
+        "purpose": "Offer headers, sticky footers, recently viewed items, empty wells.",
+        "tonalRamp": [
+          "#1b2631",
+          "#294560",
+          "#3c638b",
+          "#5082b4",
+          "#7ba1c6",
+          "#a6bfd9",
+          "#d1deeb",
+          "#eff2f6"
+        ]
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Available Green",
+        "canonical": "#15803d",
+        "purpose": "In-stock dots and availability text.",
+        "tonalRamp": [
+          "#123a21",
+          "#137638",
+          "#1cab51",
+          "#28dc6b",
+          "#5de490",
+          "#91edb4",
+          "#c6f6d8",
+          "#ecf9f1"
+        ]
+      },
+      "success-soft": {
+        "role": "status",
+        "displayName": "Green Soft",
+        "canonical": "#dcfce7",
+        "purpose": "Success background tint.",
+        "tonalRamp": [
+          "#0f3d1f",
+          "#0b7f33",
+          "#10b749",
+          "#19eb61",
+          "#51f088",
+          "#8af5ae",
+          "#c2fad5",
+          "#ebfaf0"
+        ]
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Caution Amber",
+        "canonical": "#b45309",
+        "purpose": "Low-stock labels and warning notes.",
+        "tonalRamp": [
+          "#3f230d",
+          "#833c07",
+          "#bd5709",
+          "#f37311",
+          "#f6954b",
+          "#f9b786",
+          "#fcdac0",
+          "#fbf1ea"
+        ]
+      },
+      "warning-soft": {
+        "role": "status",
+        "displayName": "Amber Soft",
+        "canonical": "#fef3c7",
+        "purpose": "Warning note background.",
+        "tonalRamp": [
+          "#41360c",
+          "#876d02",
+          "#c39d03",
+          "#fbca09",
+          "#fcd746",
+          "#fde482",
+          "#fef1be",
+          "#fbf8e9"
+        ]
+      },
+      "danger": {
+        "role": "status",
+        "displayName": "Danger Red",
+        "canonical": "#b91c1c",
+        "purpose": "Out-of-stock labels, error copy, destructive hover.",
+        "tonalRamp": [
+          "#3b1212",
+          "#781212",
+          "#ad1a1a",
+          "#de2626",
+          "#e65b5b",
+          "#ee9090",
+          "#f6c5c5",
+          "#f9ebeb"
+        ]
+      },
+      "danger-soft": {
+        "role": "status",
+        "displayName": "Danger Soft",
+        "canonical": "#fef2f2",
+        "purpose": "Error banner background.",
+        "tonalRamp": [
+          "#3e0f0f",
+          "#800a0a",
+          "#b90e0e",
+          "#ed1717",
+          "#f25050",
+          "#f68989",
+          "#fac1c1",
+          "#faeaea"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only; clamps 34px to 50px, drops to 32px on mobile."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings; 19px on mobile."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Offer, build and modal headings (card titles are 13px/600, two-line clamp)."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "EGP amounts across cards, hero price card, offers and builds; quick view rises to 25px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base copy; hero lede rises to 15px/1.6."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Table cells, list rows, drawer items, footer links, notes (11.5-13px)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase brandlines and metadata micro-labels (10-10.5px, short strings only)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 2px rgba(15,23,42,.05)",
+        "purpose": "Hero visual stage and docked mobile price card."
+      },
+      {
+        "name": "shadow-md",
+        "value": "0 8px 20px rgba(15,23,42,.10)",
+        "purpose": "Floating hero price card, mobile menu, prototype state bar."
+      },
+      {
+        "name": "shadow-lg",
+        "value": "0 18px 35px rgba(15,23,42,.16)",
+        "purpose": "Search suggestions, cart drawer, modals, toast."
+      },
+      {
+        "name": "hover-card",
+        "value": "0 10px 24px rgba(15,23,42,.08)",
+        "purpose": "Product and offer card hover lift."
+      },
+      {
+        "name": "hover-tile",
+        "value": "0 6px 16px rgba(15,23,42,.07)",
+        "purpose": "Category tile hover lift."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-ui",
+        "value": "0.15s ease (background, border-color, color, transform)",
+        "purpose": "Buttons, links, chips and tile hover feedback."
+      },
+      {
+        "name": "nav-underline",
+        "value": "transform 0.18s ease",
+        "purpose": "2px blue nav underline scaling from center."
+      },
+      {
+        "name": "modal-pop",
+        "value": "pop 0.18s ease-out (opacity 0 to 1, translateY 8px to 0, scale .985 to 1)",
+        "purpose": "Modal and toast entrance."
+      },
+      {
+        "name": "skeleton-sweep",
+        "value": "sk 1.4s ease infinite (background-position 100% to -100%)",
+        "purpose": "Loading skeleton shimmer; disabled under prefers-reduced-motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion: reduce) { animation: none; scroll-behavior: auto }",
+        "purpose": "Pauses skeleton and modal entrance, restores instant scrolling."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wrap-max",
+        "value": "1440px",
+        "purpose": "Maximum content shell width; 48px inline padding."
+      },
+      {
+        "name": "tablet",
+        "value": "1120px",
+        "purpose": "32px gutters; categories 4 cols, products 3, offers/builds 2, brands 4."
+      },
+      {
+        "name": "nav-collapse",
+        "value": "900px",
+        "purpose": "Nav collapses to hamburger + full-width search row; hero stacks; products 2 cols; quick view 1 col."
+      },
+      {
+        "name": "mobile",
+        "value": "600px",
+        "purpose": "16px gutters, icon-only header actions, horizontal category tiles, single-column rails, docked price card."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Action Blue primary button for committing actions such as Add to cart and Checkout.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Add to cart</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#2563eb;color:#ffffff;border:1px solid transparent;border-radius:10px;padding:12px 20px;font:600 14px/1.2 \"Inter\",\"Readex Pro\",system-ui,sans-serif;cursor:pointer;transition:background .15s,transform .1s}.ds-btn-primary:hover{background:#1d4ed8}.ds-btn-primary:focus-visible{outline:2px solid #2563eb;outline-offset:2px}.ds-btn-primary:active{transform:translateY(1px);background:#1d4ed8}.ds-btn-primary[disabled]{opacity:.5;cursor:not-allowed;transform:none}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Bordered white secondary button for alternate routes next to a primary action.",
+      "html": "<button class=\"ds-btn-ghost\" type=\"button\">Browse categories</button>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;border-radius:10px;padding:12px 20px;font:600 14px/1.2 \"Inter\",\"Readex Pro\",system-ui,sans-serif;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}.ds-btn-ghost:hover{background:#f8fafc;border-color:#94a3b8}.ds-btn-ghost:focus-visible{outline:2px solid #2563eb;outline-offset:2px}.ds-btn-ghost:active{transform:translateY(1px)}.ds-btn-ghost[disabled]{opacity:.5;cursor:not-allowed;transform:none}"
+    },
+    {
+      "name": "Dark Button",
+      "kind": "button",
+      "refersTo": "button-dark",
+      "description": "Ink-filled button for high-contrast neutral emphasis on light surfaces.",
+      "html": "<button class=\"ds-btn-dark\" type=\"button\">Continue</button>",
+      "css": ".ds-btn-dark{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#0f172a;color:#ffffff;border:1px solid transparent;border-radius:10px;padding:12px 20px;font:600 14px/1.2 \"Inter\",\"Readex Pro\",system-ui,sans-serif;cursor:pointer;transition:background .15s,transform .1s}.ds-btn-dark:hover{background:#1e293b}.ds-btn-dark:focus-visible{outline:2px solid #2563eb;outline-offset:2px}.ds-btn-dark:active{transform:translateY(1px)}.ds-btn-dark[disabled]{opacity:.5;cursor:not-allowed;transform:none}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Header part search with inline blue submit; focus flips to white with a blue border and soft ring.",
+      "html": "<div class=\"ds-search\" role=\"search\"><input class=\"ds-search-input\" type=\"search\" placeholder=\"Search parts, models, sockets…\" aria-label=\"Search parts\"><button class=\"ds-search-btn\" type=\"button\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.6-3.6\"/></svg><span>Search</span></button></div>",
+      "css": ".ds-search{display:flex;width:100%;max-width:430px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:10px;transition:border-color .15s,background .15s,box-shadow .15s}.ds-search:focus-within{background:#ffffff;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.14)}.ds-search-input{flex:1;min-width:0;border:0;background:transparent;padding:10px 12px;font:400 13px/1.4 \"Inter\",\"Readex Pro\",system-ui,sans-serif;color:#0f172a;border-radius:10px 0 0 10px;outline:0}.ds-search-input::placeholder{color:#5b6b82}.ds-search-btn{display:inline-flex;align-items:center;gap:6px;background:#2563eb;color:#ffffff;border:0;padding:0 16px;font:600 13px/1 \"Inter\",\"Readex Pro\",system-ui,sans-serif;border-radius:0 9px 9px 0;cursor:pointer;transition:background .15s}.ds-search-btn:hover{background:#1d4ed8}.ds-search-btn:focus-visible{outline:2px solid #2563eb;outline-offset:2px}.ds-search-btn:active{background:#1e40af}"
+    },
+    {
+      "name": "Category Tile",
+      "kind": "card",
+      "refersTo": "category-tile",
+      "description": "Equal-width browse tile with icon square, category name and real stock total.",
+      "html": "<button class=\"ds-cat-tile\" type=\"button\"><span class=\"ds-cat-ic\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4\"/></svg></span><b class=\"ds-cat-name\">CPU</b><span class=\"ds-cat-stock\">24 in stock</span></button>",
+      "css": ".ds-cat-tile{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid #e2e8f0;border-radius:14px;padding:14px 8px 12px;text-align:center;background:#ffffff;cursor:pointer;font-family:\"Inter\",\"Readex Pro\",system-ui,sans-serif;transition:border-color .15s,box-shadow .15s,transform .15s}.ds-cat-tile:hover{border-color:#bfdbfe;box-shadow:0 6px 16px rgba(15,23,42,.07);transform:translateY(-1px)}.ds-cat-tile:focus-visible{outline:2px solid #2563eb;outline-offset:2px}.ds-cat-tile:active{transform:translateY(0)}.ds-cat-ic{width:40px;height:40px;border-radius:10px;background:#f1f5f9;display:grid;place-items:center;margin-bottom:4px;color:#334155}.ds-cat-name{font-size:12px;font-weight:600;line-height:1.25;color:#0f172a}.ds-cat-stock{font-size:10.5px;line-height:1.3;color:#5b6b82}"
+    },
+    {
+      "name": "Product Card",
+      "kind": "card",
+      "refersTo": "product-card",
+      "description": "Product-object card combining EGP price, per-warehouse availability and quick-view trigger.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-thumb\"><svg viewBox=\"0 0 120 60\" width=\"132\" height=\"60\" aria-hidden=\"true\"><rect x=\"8\" y=\"14\" width=\"104\" height=\"32\" rx=\"6\" fill=\"#334155\"/><circle cx=\"38\" cy=\"30\" r=\"11\" fill=\"#0f172a\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"82\" cy=\"30\" r=\"11\" fill=\"#0f172a\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"52\" y=\"26\" width=\"16\" height=\"8\" rx=\"2\" fill=\"#2563eb\"/></svg></div><div class=\"ds-card-body\"><div class=\"ds-brand\">GPU · Synthetic demo data</div><h3 class=\"ds-card-title\">GeForce RTX 5070 12GB</h3><div class=\"ds-stock\"><span class=\"ds-dot\"></span><b>6 available</b><span class=\"ds-sep\">·</span><span>2 reserved</span><span class=\"ds-sep\">·</span><span class=\"ds-ship\">Ships from Cairo</span></div><div class=\"ds-card-row\"><span class=\"ds-price\">EGP 39,990</span><button class=\"ds-add\" type=\"button\">Add <svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button></div></div></article>",
+      "css": ".ds-card{width:100%;max-width:270px;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;background:#ffffff;display:flex;flex-direction:column;font-family:\"Inter\",\"Readex Pro\",system-ui,sans-serif;transition:border-color .15s,box-shadow .15s,transform .15s}.ds-card:hover{border-color:#cbd5e1;box-shadow:0 10px 24px rgba(15,23,42,.08);transform:translateY(-2px)}.ds-card:focus-within{border-color:#2563eb}.ds-thumb{height:124px;background:#f1f5f9;position:relative;display:grid;place-items:center;overflow:hidden}.ds-thumb svg{filter:drop-shadow(0 8px 12px rgba(15,23,42,.16));transition:transform .2s ease}.ds-card:hover .ds-thumb svg{transform:translateY(-2px) scale(1.02)}.ds-card-body{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}.ds-brand{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#5b6b82;line-height:1.3}.ds-card-title{font-size:13px;font-weight:600;line-height:1.35;margin:4px 0 0;color:#0f172a}.ds-stock{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:10.5px;color:#334155;margin-top:7px;line-height:1.35}.ds-dot{width:6px;height:6px;border-radius:50%;background:#15803d;flex:none}.ds-stock b{font-weight:700}.ds-sep{color:#cbd5e1}.ds-ship{color:#5b6b82}.ds-card-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px}.ds-price{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:#0f172a;font-variant-numeric:tabular-nums}.ds-add{display:inline-flex;align-items:center;gap:4px;font:700 11.5px/1.2 \"Inter\",\"Readex Pro\",system-ui,sans-serif;background:#2563eb;color:#ffffff;border:0;border-radius:8px;padding:6px 10px;white-space:nowrap;cursor:pointer;transition:background .15s}.ds-add:hover{background:#1d4ed8}.ds-add:focus-visible{outline:2px solid #2563eb;outline-offset:2px}.ds-add:active{background:#1e40af}"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "status-pill",
+      "description": "Blue-soft pill used for offer tags and compact labels on the white ground.",
+      "html": "<span class=\"ds-pill\">Bundle offer</span>",
+      "css": ".ds-pill{display:inline-block;font:600 10.5px/1.3 \"Inter\",\"Readex Pro\",system-ui,sans-serif;color:#1d4ed8;background:#dbeafe;padding:2px 7px;border-radius:99px;white-space:nowrap}"
+    },
+    {
+      "name": "Stock Line",
+      "kind": "custom",
+      "description": "Warehouse-aware availability line: green dot, bold available count, muted fulfilling-warehouse hint.",
+      "html": "<div class=\"ds-stock\"><span class=\"ds-dot\"></span><b>6 available</b><span class=\"ds-sep\">·</span><span>2 reserved</span><span class=\"ds-sep\">·</span><span class=\"ds-ship\">Cairo first</span></div>",
+      "css": ".ds-stock{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;font:400 10.5px/1.35 \"Inter\",\"Readex Pro\",system-ui,sans-serif;color:#334155;font-variant-numeric:tabular-nums}.ds-dot{width:6px;height:6px;border-radius:50%;background:#15803d;flex:none}.ds-stock b{font-weight:700}.ds-sep{color:#cbd5e1}.ds-ship{color:#5b6b82}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Well-Lit Parts Counter",
+    "overview": "The storefront reads like a well-run Egyptian computer-hardware counter under clean daylight: a white field, slate ink, one confident blue for every action, and the facts a buyer needs — EGP price, per-warehouse Available vs Reserved units, and the warehouse that will fulfill — set next to each other before any buy button. The customer-facing world is the canonical, category-standard storefront executed with full commitment (chosen direction: \"The Usual\", composition sketch `.impeccable/mocks/decision/canon.html`), held to the craft bar of Shopify Dawn, Stripe, and Linear rather than a dark \"gamer\" or neon tech aesthetic.\n\nColor does no decorative work. Pure white is the ground; cool soft slate (`#f1f5f9`, `#f8fafc`) separates panels, thumbs, and sticky footers; slate ink anchors the announcement bar, footer, and depth; `#2563eb` appears only where the visitor can act or where a state is primary. Status meaning is always paired with text (Available/Reserved counts, \"Sold out\", \"Only N left\"), never color alone.\n\nThis system was captured from the approved homepage prototype (`Prototypes/storefront-homepage.html`, `Prototypes/assets/storefront-homepage.css`); the production React build inherits these tokens and rules.",
+    "keyCharacteristics": [
+      "Pure white ground with cool slate panels and hairline borders.",
+      "One blue accent (`#2563eb`) for actions, links, selected/last tier, and focused inputs.",
+      "Inter for Latin UI, Readex Pro for Arabic with letter-spacing zeroed and the whole grid mirrored RTL.",
+      "Bordered, near-flat cards that lift softly only on hover or when floating (drawers, modals, toasts).",
+      "Numbers and EGP amounts always isolated LTR and tabular; every sample value carries a visible sample marker."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "`#2563eb` is the only accent hue; hover deepens to `#1d4ed8`. Nothing decorative competes with it — no purple, teal, or gradient accents.",
+        "section": "colors"
+      },
+      {
+        "name": "The White-Ground Rule",
+        "body": "The page stays pure white. Soft slate panels (`#f1f5f9`/`#f8fafc`) separate groups, and Ink (`#0f172a`) is reserved for the announcement bar, footer, product flags, toast, and dark buttons.",
+        "section": "colors"
+      },
+      {
+        "name": "The Named-Status Rule",
+        "body": "Stock state is never color alone: every dot sits next to text (\"Available\", \"Reserved\", \"Sold out\", \"Only N left\", warehouse name).",
+        "section": "colors"
+      },
+      {
+        "name": "The Quiet Lift Rule",
+        "body": "If it rests on the page it is bordered, not shadowed. Elevation is earned only by hover feedback and by floating layers above the page.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the page ground `#ffffff` and reserve Ink `#0f172a` for the announcement bar, footer, flags, toast, and dark buttons.",
+      "Do pair every EGP price with real per-warehouse availability (Available vs Reserved), the fulfilling warehouse named, and Cairo-first fulfillment.",
+      "Do use `#2563eb` for every primary action, link, and focus ring, deepening to `#1d4ed8` on hover.",
+      "Do isolate numbers and EGP amounts LTR with tabular numerals (`direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums`) in both English and Arabic.",
+      "Do switch to Readex Pro and `dir=\"rtl\"` with zero letter-spacing for Arabic, mirroring grids and directional icons.",
+      "Do use Muted Slate `#5b6b82` (not lighter slate) for text below 14px on white or Soft Panel grounds.",
+      "Do label synthetic demonstration data around every price, stock, and offer figure (hero price-card subline, section notes, quick-view label, footer disclaimer), and route checkout to sign-in and B2B to the approval gate — never a dead button."
+    ],
+    "donts": [
+      "Don’t add a second accent hue, gradient text, gradient fills on UI surfaces, glassmorphism, or dark \"gamer\" theatrics.",
+      "Don’t show a decorative \"In Stock\" badge without warehouse-level counts and the fulfilling warehouse.",
+      "Don’t put resting shadows on cards or tiles — borders at rest, soft lift on hover and on floating layers only.",
+      "Don’t use zero-offset colored halos, hard offset shadows, kickers/eyebrows above sections, or side-stripe borders.",
+      "Don’t render text below 10px, and keep 10–10.5px strictly to short metadata labels (flags, chips, micro-labels, stock lines, table headers).",
+      "Don’t fabricate testimonials, review counts, benchmarks, delivery promises, or brand claims; demonstration copy must stay clearly synthetic.",
+      "Don’t leave Arabic strings in English or English strings in Arabic; every user-facing string lives in both `en` and `ar` dictionaries."
+    ]
+  }
+}
