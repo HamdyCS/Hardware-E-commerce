@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#171512">
+<title>HardwareEG — Register &amp; sign in</title>
+<link rel="stylesheet" href="assets/customer-registration-sign-in.css">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('heg-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', (saved === 'dark' || saved === 'light') ? saved : (prefersDark ? 'dark' : 'light'));
+    } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#app" data-i18n="skip">Skip to account form</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/><path d="M12 14.5v2.2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.4"/><path d="m3.8 7.4 8.2 6 8.2-6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.7 9.7 0 0 1 12 6c6 0 9.5 6 9.5 6a16.6 16.6 0 0 1-3 3.7M6.6 7.3A16.4 16.4 0 0 0 2.5 12S6 18 12 18a9 9 0 0 0 3.4-.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.4 3.2 7.6 7.5 9 4.3-1.4 7.5-4.6 7.5-9V6z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 20h18z"/><path d="M12 10v4.5M12 17.5v.2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.5 4.5l1.6 1.6M17.9 17.9l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.5 19.5l1.6-1.6M17.9 6.1l1.6-1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4"/><path d="M10.5 18.4h3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4"/><path d="m11 12.5 8.5-8.5M16.5 7l2.5 2.5M14 9.5l2 2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-3.7L4 9M4 5v4h4M4 13a8 8 0 0 0 14.6 3.7L20 15M20 19v-4h-4"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.2 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6.1"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></symbol>
+  <symbol id="i-google" viewBox="0 0 24 24">
+    <path fill="#4285F4" d="M22.6 12.2c0-.7-.1-1.4-.2-2.1H12v4h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-2 3.3-4.8 3.3-7.9z"/>
+    <path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/>
+    <path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.2V7.2H2.1a11 11 0 0 0 0 9.7l3.7-2.7z"/>
+    <path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.2L5.8 10c.9-2.6 3.3-4.6 6.2-4.6z"/>
+  </symbol>
+</svg>
+
+<div class="preview-stage" id="previewStage">
+  <div class="preview-frame" id="previewFrame" data-viewport="desktop">
+    <div class="auth-app">
+      <div class="topbar">
+        <div class="topbar-in">
+          <span class="topbar-msg"><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="announce">Secure account access · Prices in EGP · Egypt only</span></span>
+          <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language to Arabic" data-i18n-attr="aria-label:lang.switch">
+            <svg class="ic"><use href="#i-globe"/></svg><span id="langLabel">العربية</span>
+          </button>
+        </div>
+      </div>
+
+      <header class="site-header">
+        <div class="nav-row">
+          <a class="logo" href="storefront-homepage.html" aria-label="HardwareEG storefront" data-i18n-attr="aria-label:logo.aria">
+            <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h2.4v6.2h5.2V4H17v16h-2.4v-6.8H9.4V20H7z" fill="currentColor"/></svg></span>
+            <span>Hardware<span class="logo-accent">EG</span></span>
+          </a>
+          <span class="header-spacer"></span>
+          <a class="back-link" href="storefront-homepage.html" aria-label="Back to storefront" data-i18n-attr="aria-label:nav.back">
+            <svg class="ic dir-ic"><use href="#i-arrow-left"/></svg><span data-i18n="nav.back">Back to storefront</span>
+          </a>
+          <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode">
+            <span class="theme-ic-wrap" aria-hidden="true">
+              <svg class="ic theme-ic theme-ic-moon"><use href="#i-moon"/></svg>
+              <svg class="ic theme-ic theme-ic-sun"><use href="#i-sun"/></svg>
+            </span>
+            <span class="theme-label" id="themeLabel" data-i18n="theme.dark">Dark</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="auth-main" id="app" tabindex="-1"></main>
+
+      <footer class="site-footer">
+        <div class="footer-in">
+          <span data-i18n="footer.demo">Synthetic demo prototype · no real account, email or code is sent.</span>
+          <span class="foot-links">
+            <b data-i18n="footer.brand">HardwareEG</b>
+            <span data-i18n="footer.version">Prototype v1 · Registration &amp; sign-in</span>
+          </span>
+        </div>
+      </footer>
+    </div>
+  </div>
+</div>
+
+<div class="toast-region" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Review-only prototype controls (tooling, not storefront UI) -->
+<div class="proto-bar" id="protoBar">
+  <button type="button" class="proto-toggle" id="protoToggle" aria-expanded="false" aria-controls="protoPanel">
+    <span class="proto-dot"></span><span data-i18n="proto.label">Prototype controls</span>
+  </button>
+  <div class="proto-panel" id="protoPanel" hidden>
+    <div class="proto-group">
+      <span class="proto-k" data-i18n="proto.screen">Screen</span>
+      <div class="proto-chips" id="protoScreens"></div>
+    </div>
+    <div class="proto-group">
+      <span class="proto-k" data-i18n="proto.state">State</span>
+      <div class="proto-chips" id="protoStates"></div>
+    </div>
+    <div class="proto-group">
+      <span class="proto-k" data-i18n="proto.session">Session</span>
+      <div class="proto-chips" id="protoSession"></div>
+    </div>
+    <div class="proto-group">
+      <span class="proto-k" data-i18n="proto.phone">Phone</span>
+      <div class="proto-chips" id="protoPhone"></div>
+    </div>
+    <div class="proto-group">
+      <span class="proto-k" data-i18n="proto.lang">Lang</span>
+      <div class="proto-chips" id="protoLang"></div>
+    </div>
+    <div class="proto-group">
+      <span class="proto-k" data-i18n="proto.theme">Theme</span>
+      <div class="proto-chips" id="protoTheme"></div>
+    </div>
+    <div class="proto-group">
+      <span class="proto-k" data-i18n="proto.viewport">Viewport</span>
+      <div class="proto-chips" id="protoViewport"></div>
+    </div>
+    <p class="proto-note" data-i18n="proto.note">Synthetic demo data. Switch screens, per-screen states, session, phone status, language, theme and viewport width (including 320px).</p>
+  </div>
+</div>
+
+<script src="assets/customer-registration-sign-in.js"></script>
+</body>
+</html>
