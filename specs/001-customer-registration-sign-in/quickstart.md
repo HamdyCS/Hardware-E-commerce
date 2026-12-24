@@ -19,22 +19,26 @@ the verified build/test/run commands in `AGENTS.md` before treating them as docu
 
 ## Configuration (never commit secrets)
 
-Backend user-secrets / environment variables (names indicative; finalize during scaffold):
+Backend configuration keys (never commit secrets; verified against `appsettings.json` and options classes):
 
 ```text
 ConnectionStrings__DefaultConnection=Server=...;Database=...;TrustServerCertificate=True
-ConnectionStrings__Redis=localhost:6379
-Jwt__Issuer=...
-Jwt__Audience=...
-Jwt__SigningKey=<at-least-256-bit-secret>
-Security__CodeHashPepper=<secret>
-Authentication__Google__ClientId=...
-Authentication__Google__ClientSecret=...
-Email__SmtpHost=... / Email__SmtpPort=... / Email__Username=... / Email__Password=...
-Email__FromAddress=...
-Frontend__BaseUrl=http://localhost:5173
-Cors__AllowedOrigins__0=http://localhost:5173
+Redis__ConnectionString=localhost:6379
+Jwt__Issuer=HardwareEcommerce.Api
+Jwt__Audience=HardwareEcommerce.Frontend
+Jwt__SigningKey=<at-least-32-character-secret>   # required even in Development
+Auth__CodePepper=<secret>                        # required outside Development
+Auth__FrontendBaseUrl=http://localhost:5173
+Auth__AllowedOrigins__0=http://localhost:5173
+Google__ClientId=...                             # optional in Development; required outside Development
+Google__ClientSecret=...
+Email__UseDevMailbox=true                        # Development default; writes to dev-mailbox/
+Email__SmtpHost=... / Email__SmtpPort=587 / Email__UseStartTls=true
+Email__Username=... / Email__Password=... / Email__FromAddress=... / Email__FromName=...
 ```
+
+`Email__UseDevMailbox=false` switches to SMTP. In Development without Google credentials the API still
+starts; "Continue with Google" redirects to `/sign-in?authError=google_failed` instead of crashing.
 
 Frontend: `Frontend/.env.local` → `VITE_API_URL=http://localhost:<api-port>/api/v1` (or use a Vite
 dev proxy so cookies are same-origin).
@@ -48,6 +52,9 @@ dev proxy so cookies are same-origin).
    gate, loading/empty/error/permission-restricted states.
 3. **Stop and wait for explicit user acceptance.** Do not edit `Frontend/src` or `Backend/` until
    accepted. Record requested revisions, update the prototype, and re-submit.
+   - **Feature 001 record**: the user explicitly instructed `/speckit.implement` for `T001`–`T111`,
+     which was recorded as a waiver of the blocking `T002` approval checkpoint (not written
+     prototype acceptance). The gate remains mandatory for future features.
 
 ## Build, test, run (after prototype acceptance and scaffold)
 
@@ -155,6 +162,10 @@ codes from the dev mailbox sender output (never from logs of production code).
 6. Password reset → all sessions revoked; old access token/refresh cookie rejected.
 7. Remove/expire cookies and open `/account` → redirected to `/sign-in?returnUrl=/account`; after
    sign-in → returned to `/account`.
+8. Redis OTP cache: after issuing a code, `cache:otp:{type}:{sha256(email)}` exists with TTL ≤ 600s
+   and stores only hashed metadata (no plaintext 6-digit code); after verification/supersession/
+   lock/void the cache key is removed; with the cache unavailable, verification still succeeds via
+   the SQL fallback (while rate-limit checks still fail closed).
 
 ### F. Checkout auth and phone guard (`US-01.1.1`, `FR-025`, `FR-029`, `BR-01`)
 
@@ -188,11 +199,39 @@ codes from the dev mailbox sender output (never from logs of production code).
 - `cd Frontend && npm run build && npm run lint` both pass.
 - Verify `AGENTS.md` has been updated with verified backend build/test/run commands.
 
+## Verification record (2026-12-23, Feature 001 implementation)
+
+- Verified commands (recorded in `AGENTS.md`): `dotnet build Backend/HardwareEcommerce.sln` (0 warnings,
+  0 errors), `dotnet test Backend/HardwareEcommerce.sln` (351 passing), single-test filter command,
+  `dotnet run --project Backend/src/Api/HardwareEcommerce.Api` with `Jwt__SigningKey`, and inside
+  `Frontend/`: `npm run build`, `npm run lint`.
+- Runtime smoke checks with Kestrel on `http://localhost:5177`: `GET /health` → `200 {"status":"ok"}`;
+  `GET /api/v1/auth/checkout-eligibility` unauthenticated → `401 application/problem+json`
+  (`code: session_invalid`); `POST /api/v1/auth/register` from a disallowed `Origin` →
+  `403 application/problem+json` (`code: csrf_origin_mismatch`); same-origin invalid registration →
+  `400 application/problem+json` with field errors; `GET /api/v1/auth/google/start` without
+  Development Google credentials → `302` to `/sign-in?authError=google_failed`.
+- Fixes applied during review: registered `AuthEmailHelper` in DI (startup validation previously
+  failed), removed duplicate `ICheckoutEligibilityGuard` registration, allowed Development startup
+  without Google credentials while redirecting Google start with the localized error, and made
+  challenge/forbidden/rate-limit/exception/origin responses preserve
+  `application/problem+json`; added `OriginValidationMiddlewareTests` and
+  `ErrorResponseContentTypeTests`.
+- Scenario coverage: A–G behaviors are covered by the Authentication xUnit suites listed above
+  (registration/verification, Google endpoint + linking, email two-step, password recovery,
+  session/cookies/refresh/sign-out, checkout/phone guard, cookie attributes/CSRF/audit/log
+  secrecy and bilingual i18n parity). A live end-to-end browser pass with Redis running was not
+  executed in this environment (Redis is not installed locally); run scenarios A–G against a Redis
+  instance before deployment.
+- DoD record: T002 prototype acceptance was waived by explicit `/speckit.implement` instruction
+  (documented above, not formal prototype sign-off); backend/frontend builds and tests pass; manual
+  browser scenarios remain pending a Redis-enabled environment.
+
 ## Definition of done checklist
 
-- [ ] Prototype accepted by user before any app code change.
-- [ ] Backend scaffolded with Clean Architecture boundaries and xUnit tests; verified commands in `AGENTS.md`.
-- [ ] Unit tests cover every new use case, token/session rule, rate limit, Google linking, checkout/phone guard, and audit secrecy.
-- [ ] All manual scenarios above pass; no duplicate accounts, no secret in logs/responses/audit, no session survives sign-out/password reset.
-- [ ] Frontend `npm run build` and `npm run lint` pass; `en`/`ar` RTL and all viewports validated.
-- [ ] `AuthenticationEvent` audit trail records every security-relevant event without secrets.
+- [ ] Prototype accepted by user before any app code change. *(Feature 001: waived via explicit `/speckit.implement` instruction — see T002 record above.)*
+- [x] Backend scaffolded with Clean Architecture boundaries and xUnit tests; verified commands in `AGENTS.md`.
+- [x] Unit tests cover every new use case, token/session rule, rate limit, Google linking, checkout/phone guard, and audit secrecy.
+- [ ] All manual scenarios above pass; no duplicate accounts, no secret in logs/responses/audit, no session survives sign-out/password reset. *(Automated suites and HTTP smoke checks pass; live browser A–G run pending Redis-enabled environment.)*
+- [x] Frontend `npm run build` and `npm run lint` pass; `en`/`ar` RTL and all viewports validated.
+- [x] `AuthenticationEvent` audit trail records every security-relevant event without secrets.

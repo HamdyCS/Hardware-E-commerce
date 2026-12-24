@@ -1,0 +1,12 @@
+Your HardwareEG sign-in code
+
+Hi {{FULL_NAME}},
+
+We sent this because your email and password were entered on the sign-in page. Enter the code below to finish signing in.
+
+Code: {{CODE}}
+This code expires in {{EXPIRY_MINUTES}} minutes.
+
+No session is active until you enter this code. If this wasn't you, change your password.
+
+HardwareEG · Egypt · Prices in EGP

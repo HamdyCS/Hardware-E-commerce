@@ -39,9 +39,12 @@ runtime, so the solution targets `net10.0`). Frontend TypeScript ~7.0.2, React 1
   routes/guards), TanStack Query, Axios, Formik + Yup, i18next + react-i18next, Framer Motion, Sonner.
 
 **Storage**: SQL Server for Identity tables (`AspNetUsers` as `User`, `AspNetUserLogins`
-for Google external logins), email action tokens, sessions, refresh tokens, and authentication audit
-events. Redis for distributed rate-limit counters only (the Google authentication handler manages
-its own OAuth state/correlation). No secrets in committed settings; configuration via environment
+for Google external logins), OTP rows (`Otp` with `OtpType`: `VerifyEmail`, `EmailSignIn`,
+`ResetPassword`), sessions, refresh tokens, and authentication audit events. Redis (via
+`StackExchange.Redis`) for distributed rate-limit counters and OTP cache (`ICacheService` /
+`RedisCacheService`, key `cache:otp:{type}:{sha256(email)}`, hashed-code metadata only, TTL =
+OTP expiry; SQL remains source of truth). The Google authentication handler manages its own OAuth
+state/correlation. No secrets in committed settings; configuration via environment
 variables / user-secrets. Local development uses a configurable SMTP dev sender and Google OAuth
 test credentials supplied by the operator.
 
@@ -153,7 +156,7 @@ specs/001-customer-registration-sign-in/
 ├── quickstart.md        # Phase 1 output
 ├── contracts/           # Phase 1 output
 │   ├── auth-api.md      # REST endpoints, Problem Details, cookies, error codes
-│   ├── email-tokens.md  # Email action token contract (code lifecycle, templates, delivery)
+│   ├── email-tokens.md  # OTP contract (OtpType enum, cache, code lifecycle, templates, delivery)
 │   └── ui-flows.md      # Prototype and frontend route/state contract
 └── tasks.md             # Phase 2 output (/speckit.tasks command - NOT created by /speckit.plan)
 ```
@@ -177,7 +180,7 @@ Backend/
 │   ├── Application/
 │   │   └── HardwareEcommerce.Application/
 │   │       ├── Abstractions/                # IJwtTokenService, IEmailSender, ICodeHasher,
-│   │       │                                # IRateLimiter, IClock,
+│   │       │                                # IRateLimiter, ICacheService (Redis OTP cache), IClock,
 │   │       │                                # IAuthenticationAuditService, ICheckoutEligibilityGuard
 │   │       ├── Features/Authentication/
 │   │       │   ├── commands/
@@ -199,10 +202,10 @@ Backend/
 │   ├── Domain/
 │   │   └── HardwareEcommerce.Domain/
 │   │       ├── Entities/                    # User : IdentityUser<Guid> (Role field),
-│   │       │                                # EmailActionToken, UserSession,
+│   │       │                                # Otp, UserSession,
 │   │       │                                # SessionRefreshToken, AuthenticationEvent
 │   │       ├── Enums/                       # UserRole (Employee=1, Customer=2, Admin=3),
-│   │       │                                # EmailTokenPurpose, EmailTokenStatus,
+│   │       │                                # OtpType, OtpStatus,
 │   │       │                                # AuthenticationEventType, AuthenticationOutcome
 │   │       ├── ValueObjects/                # NormalizedEmail, EgyptianPhoneNumber (validation)
 │   │       └── Rules/                       # Token policy + checkout phone guard invariants
@@ -218,7 +221,7 @@ Backend/
 │           ├── Authentication/              # JwtTokenService, cookie auth events, CodeHasher,
 │           │                                # Google external scheme + callback handling
 │           ├── Email/                       # SmtpEmailSender, template renderer (en/ar)
-│           ├── Caching/                     # Redis rate limiter
+│           ├── Caching/                     # RedisCacheService (OTP cache) + RedisRateLimiter
 │           ├── Auditing/                    # AuthenticationAuditService
 │           └── DependencyInjection.cs
 └── tests/

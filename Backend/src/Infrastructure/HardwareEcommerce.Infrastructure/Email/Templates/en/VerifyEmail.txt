@@ -1,0 +1,12 @@
+Your HardwareEG verification code
+
+Hi {{FULL_NAME}},
+
+Use this code to verify your email address and activate your HardwareEG account.
+
+Code: {{CODE}}
+This code expires in {{EXPIRY_MINUTES}} minutes.
+
+If you didn't create an account, you can ignore this email.
+
+HardwareEG · Egypt · Prices in EGP

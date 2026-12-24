@@ -11,7 +11,7 @@ Identity hashes. EF Core configurations and migrations live in
 ## Entity Relationship Overview
 
 ```text
-User (IdentityUser<Guid>, Role field) 1 ─── * EmailActionToken
+User (IdentityUser<Guid>, Role field) 1 ─── * Otp
 User 1 ─── * AspNetUserLogins (Google external login, managed via UserManager)
 User 1 ─── * UserSession 1 ─── * SessionRefreshToken
 User 1 ─── * AuthenticationEvent
@@ -20,7 +20,7 @@ Identity tables: AspNetUsers (User), AspNetUserLogins, AspNetUserTokens; AspNetR
 AspNetUserRoles/AspNetRoleClaims may exist from IdentityDbContext but are not used for
 authorization (authorization reads the User.Role field)
 
-Redis (not relational): rate-limit counters
+Redis (not relational): OTP cache (`cache:otp:*`) + rate-limit counters (`rl:*`)
 ```
 
 ---
@@ -110,51 +110,58 @@ account lifecycle is Epics 02/14 scope).
 
 ---
 
-## 2. EmailActionToken
+## 2. Otp (one-time password / email action code)
 
-A single-use, time-limited, attempt-limited 6-digit code delivered by email for exactly one purpose.
-Also used for the sign-in second step (issued only after Step 1 credentials succeed).
+A single-use, time-limited, attempt-limited 6-digit code delivered by email for exactly one
+`OtpType`. Also used for the sign-in second step (issued only after Step 1 credentials succeed).
+The OTP entity is the durable source of truth; Redis caches active OTP metadata (see §7).
 
 | Field | Type | Constraints / Rules |
 |---|---|---|
 | `Id` | `Guid` (PK) | |
 | `UserId` | `Guid` (FK → User, cascade delete) | Required; target owner |
-| `Purpose` | `EmailTokenPurpose` | `RegistrationVerification`, `EmailSignIn`, `PasswordReset` |
-| `CodeHash` | `string(128)` | HMAC-SHA256 of `purpose:customerId:code` with server pepper from configuration; never the code |
+| `Type` | `OtpType` | Enum: `VerifyEmail = 1`, `EmailSignIn = 2`, `ResetPassword = 3` (strictly single-purpose) |
+| `CodeHash` | `string(128)` | HMAC-SHA256 of `type:customerId:code` with server pepper from configuration; never the code |
 | `IssuedAt` | `DateTimeOffset` | UTC issuance time |
 | `ExpiresAt` | `DateTimeOffset` | `IssuedAt + 10 minutes` default (`FR-005`, `FR-010`), configurable |
 | `FailedAttempts` | `int` | Starts 0; incremented on code mismatch; locked at 5 default |
-| `Status` | `EmailTokenStatus` | `Pending`, `Used`, `Superseded`, `Locked`, `Expired` |
+| `Status` | `OtpStatus` | `Pending`, `Used`, `Superseded`, `Locked`, `Expired` |
 | `UsedAt` | `DateTimeOffset?` | Set when consumed |
-| `SupersededAt` | `DateTimeOffset?` | Set when a newer token for the same account + purpose is issued |
+| `SupersededAt` | `DateTimeOffset?` | Set when a newer OTP for the same account + `Type` is issued |
 | `LockedAt` | `DateTimeOffset?` | Set when attempt limit is exceeded |
 
 **Indexes**
-- `(UserId, Purpose, Status, ExpiresAt)` for current-token lookup.
-- Filtered unique index on `(UserId, Purpose)` where `Status = Pending` — enforces at
-  most one live code per account/purpose under concurrency.
+- `(UserId, Type, Status, ExpiresAt)` for current-OTP lookup.
+- Filtered unique index on `(UserId, Type)` where `Status = Pending` — enforces at
+  most one live OTP per account/type under concurrency.
 - Filtered index on `Status`/`ExpiresAt` if needed for cleanup jobs (future).
 
 **Rules**
 - Code: cryptographically random integer `0..999999` formatted `D6`; stored only as `CodeHash`.
-- 10-minute expiry; 5 failed verification attempts per token; single-use per token.
-- Issuing a new token supersedes any existing `Pending` token for the same account + purpose within
+- 10-minute expiry; 5 failed verification attempts per OTP; single-use per OTP.
+- Issuing a new OTP supersedes any existing `Pending` OTP for the same account + `Type` within
   the same transaction (`FR-004`, `FR-005`, `FR-010`, `FR-020`).
-- A token is valid only for its stored owner + purpose; the verification request's normalized email
-  must resolve to the owning account and the requested purpose must match (`FR-005`, `FR-010`,
+- An OTP is valid only for its stored owner + `Type`; the verification request's normalized email
+  must resolve to the owning account and the requested `OtpType` must match (`FR-005`, `FR-010`,
   `FR-019`).
 - Verification must not depend on the browser/device that started the action (`FR-007`); anyone who
-  supplies the matching email + valid unexpired unused code for the purpose is accepted.
-- Email delivery failure voids the newly issued token (mark `Superseded`, no pending code) and no
+  supplies the matching email + valid unexpired unused code for the `OtpType` is accepted.
+- OTP issuance/verification uses Redis cache-aside for active OTP metadata (hashed code + state,
+  never plaintext code): cache keys `cache:otp:{type}:{sha256(email)}`, TTL = remaining `ExpiresAt`.
+  Cache reads fall back to SQL on miss or Redis error; all state changes (issue, supersede, use,
+  lock, void, expire, reset invalidation) update/invalidate SQL first and then the cache after
+  commit. SQL remains authoritative; cache errors never fail verification/issuance, while the rate
+  limiter remains fail-closed.
+- Email delivery failure voids the newly issued OTP (mark `Superseded`, no pending code) and no
   account becomes active or session created (`FR-006`).
-- Passwords/token values are never written to `AuthenticationEvent` or logs.
+- Passwords/OTP values are never written to `AuthenticationEvent` or logs.
 
 **State transitions**
 
 ```text
 (new) ── issue ──▶ Pending
-Pending ── valid code presented for correct purpose/email ──▶ Used (terminal)
-Pending ── newer code issued for same account+purpose ──▶ Superseded (terminal)
+Pending ── valid code presented for correct type/email ──▶ Used (terminal)
+Pending ── newer code issued for same account+type ──▶ Superseded (terminal)
 Pending ── 5 failed attempts ──▶ Locked (terminal)
 Pending ── ExpiresAt passed ──▶ Expired (terminal; evaluated on verification or sweep)
 Pending ── email delivery failed ──▶ Superseded (voided)
@@ -312,7 +319,8 @@ stores passwords, action codes, access JWTs, or refresh tokens.
 
 | Key | Value | TTL | Rule |
 |---|---|---|---|
-| `rl:token:{purpose}:{sha256(email)}` | counter | 15 min | Token issuance limit: max 3 per 15 min per normalized email + purpose (`FR-005`, `FR-010`) |
+| `cache:otp:{type}:{sha256(email)}` | JSON metadata: `OtpId`, `UserId`, `Type`, `CodeHash`, `ExpiresAt`, `FailedAttempts`, `Status` (never plaintext code) | Remaining OTP expiry (≤ 10 min) | Cache-aside for active OTP lookup by normalized email + `OtpType`; updated after SQL commit on issue/failed attempt; removed on use, supersede, lock, void, expiry, reset invalidation; cache miss/Redis error falls back to SQL; SQL is authoritative |
+| `rl:token:{type}:{sha256(email)}` | counter | 15 min | Token issuance limit: max 3 per 15 min per normalized email + `OtpType` (`FR-005`, `FR-010`) |
 | `rl:signin:email:{sha256(email)}` | counter | 15 min | Failed Step 1 attempts: max 5 per 15 min per email (`FR-030`); cleared on successful sign-in |
 | `rl:signin:ip:{ip}` | counter | 15 min | Failed Step 1 attempts: max 5 per 15 min per IP (`FR-030`); expires naturally (not cleared by unrelated success) |
 
@@ -321,6 +329,8 @@ Google OAuth state/nonce/correlation is owned by `Microsoft.AspNetCore.Authentic
 
 The exact counters are configurable options with the spec defaults above. Redis failures must fail
 closed for rate-limit-protected auth actions (return generic error) and be logged without secrets.
+OTP cache failures fail open to the SQL source of truth (logged without secrets) and never block
+verification or issuance; cache values never contain plaintext codes, passwords, or tokens.
 
 ---
 
@@ -329,14 +339,14 @@ closed for rate-limit-protected auth actions (return generic error) and be logge
 | Rule | Where enforced |
 |---|---|
 | `FR-001` fields / no phone at registration | `User` validation + `RegisterCustomer` validator |
-| `FR-002`, `FR-003` email verification then active+session | `EmailActionToken` (RegistrationVerification) + activation/session UoW |
+| `FR-002`, `FR-003` email verification then active+session | `Otp` (VerifyEmail) + activation/session UoW |
 | `FR-004` normalized unique email, pending update | Unique `NormalizedEmail` index + pending branch in `RegisterCustomer` |
-| `FR-005` code properties / supersession / rate limit | `EmailActionToken` fields + Redis `rl:token` |
+| `FR-005` code properties / supersession / rate limit | `Otp` fields (`Type`, `Status`, `ExpiresAt`) + Redis `rl:token` + `cache:otp:*` |
 | `FR-006` delivery failure no activation | Token voiding + transaction handling + audit `EmailDeliveryFailed` |
-| `FR-007` device-independent | Verification keyed by email + purpose, not browser |
-| `FR-008`–`FR-011` two-step sign-in | `EmailActionToken(EmailSignIn)` only issued by `SignInEmailStep1` after password check; generic Step 1 errors |
+| `FR-007` device-independent | Verification keyed by email + `OtpType`, not browser |
+| `FR-008`–`FR-011` two-step sign-in | `Otp(EmailSignIn)` only issued by `SignInEmailStep1` after password check; generic Step 1 errors |
 | `FR-012`–`FR-017` Google | Identity external logins (`AspNetUserLogins`) + `SignInWithGoogle` via `UserManager`; `PasswordHash` nullable |
-| `FR-018`–`FR-020` reset | `EmailActionToken(PasswordReset)` + full token/session invalidation on success |
+| `FR-018`–`FR-020` reset | `Otp(ResetPassword)` + full token/session invalidation on success |
 | `FR-021`–`FR-026` sessions/access | `UserSession` + `SessionRefreshToken`; cookie JWT access + rotation |
 | `FR-027` bilingual/responsive | UI/prototype (data model unaffected) |
 | `FR-028` audit | `AuthenticationEvent` |

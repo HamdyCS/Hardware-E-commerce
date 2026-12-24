@@ -58,7 +58,7 @@ verified commands in `AGENTS.md` (do not document unverified commands).
 
 **Transaction note**: Identity stores and `IUnitOfWork` use the same scoped `AppDbContext`.
 Handlers open an EF Core transaction through the UoW (which wraps that context) so
-`UserManager.CreateAsync`/`UpdateAsync`/`AddLoginAsync`, `EmailActionToken` inserts/supersedes, and
+`UserManager.CreateAsync`/`UpdateAsync`/`AddLoginAsync`, `Otp` inserts/supersedes, and
 `UserSession` creation commit or roll back atomically (`FR-002`–`FR-004`). Concurrent duplicate
 `CreateAsync` hitting the unique `NormalizedEmail` index is mapped to the duplicate-email path.
 
@@ -79,30 +79,42 @@ Complexity Tracking as user-directed.
 
 ---
 
-## R3. Email action token design (6-digit codes)
+## R3. OTP entity design (6-digit codes) with Redis OTP cache
 
-**Decision**: Represent every emailed action code as an `EmailActionToken` aggregate row in SQL
-Server. Code = cryptographically random 6-digit number (`RandomNumberGenerator.GetInt32(0, 1_000_000)`,
-zero-padded). Store only an HMAC-SHA256 hash of `purpose + ":" + customerId + ":" + code` with a
-server-side pepper from configuration (never the plaintext). Each token row records purpose
-(`RegistrationVerification`, `EmailSignIn`, `PasswordReset`), owning account, issuance/expiry
-(10 minutes default), failed attempt count (max 5), status (`Pending`, `Used`, `Superseded`,
-`Locked`, `Expired`), and timestamps. Issuing a new token for the same account + purpose marks all
-earlier `Pending` tokens for that account + purpose as `Superseded` in the same transaction before
-inserting the new one. Verification looks up the current `Pending` token for account + purpose
-(created within limits), checks expiry/lock, compares hashes in constant time, increments
-`FailedAttempts` on mismatch, and locks at 5 failures. Tokens are not bound to a browser/device
-(`FR-007`); the owner is resolved by normalized email supplied with the code.
+**Decision**: Represent every emailed action code as an `Otp` aggregate row in SQL Server, with an
+`OtpType` enum (`VerifyEmail = 1`, `EmailSignIn = 2`, `ResetPassword = 3`) and `OtpStatus` enum
+(`Pending`, `Used`, `Superseded`, `Locked`, `Expired`). Code = cryptographically random 6-digit
+number (`RandomNumberGenerator.GetInt32(0, 1_000_000)`, zero-padded). Store only an HMAC-SHA256 hash
+of `otpType + ":" + customerId + ":" + code` with a server-side pepper from configuration (never
+the plaintext). Each row records `Type` (`OtpType`), owning account, issuance/expiry (10 minutes
+default), failed attempt count (max 5), status, and timestamps. Issuing a new OTP for the same
+account + `Type` marks all earlier `Pending` OTPs for that account + `Type` as `Superseded` in the
+same transaction before inserting the new one. Verification looks up the current `Pending` OTP for
+account + `Type` (created within limits), checks expiry/lock, compares hashes in constant time,
+increments `FailedAttempts` on mismatch, and locks at 5 failures. Tokens are not bound to a
+browser/device (`FR-007`); the owner is resolved by normalized email supplied with the code.
+
+**Redis OTP cache (user-confirmed 2026-12-23)**: Add `ICacheService` in Application and
+`RedisCacheService` in Infrastructure using `StackExchange.Redis` (JSON serialization, TTL).
+Active OTP lookup uses cache-aside keyed by `cache:otp:{type}:{sha256(email)}` storing only OTP
+metadata (`OtpId`, `UserId`, `Type`, `CodeHash`, `ExpiresAt`, `FailedAttempts`, `Status`) — never
+plaintext codes. TTL equals remaining OTP expiry (≤ 10 minutes). SQL is authoritative: writes
+commit to SQL first then update cache; state changes (supersede, use, lock, void, expire, reset
+invalidation) remove/invalidate the cache entry; cache misses populate from SQL; Redis cache errors
+fail open to SQL and are logged without secrets (rate-limit counters remain fail-closed). The cache
+is an optimization only and never replaces the transactional filtered unique index.
 
 **Rationale**: Identity's built-in `DataProtectorTokenProvider` issue is it does not natively provide
 6-digit numeric codes, persisted attempt limits, latest-token-supersedes-all, or a dedicated
-`Locked` status per token. A persisted token row is required for `FR-005`, `FR-006`, `FR-010`,
+`Locked` status per OTP. A persisted OTP row is required for `FR-005`, `FR-006`, `FR-010`,
 `FR-019`, `FR-020` and makes audit/idempotency testable. HMAC hashing means a database leak does
-not expose usable codes and prevents rainbow-table lookup of a 6-digit space.
+not expose usable codes and prevents rainbow-table lookup of a 6-digit space. The Redis cache gives
+fast OTP verification lookups across instances while SQL keeps correctness under concurrency and
+cache failures.
 
 **Alternatives considered**:
 - ASP.NET Core Identity `GenerateUserTokenAsync`/`DataProtectorTokenProvider`: long opaque strings,
-  no per-token attempt counter or purpose-scoped "latest only" semantics without custom derivation.
+  no per-OTP attempt counter or `OtpType`-scoped "latest only" semantics without custom derivation.
   Rejected.
 - Store plaintext codes or plain SHA-256(code): plaintext fails security; plain SHA-256 of only
   1,000,000 possibilities is brute-forceable. Rejected.
@@ -114,7 +126,7 @@ not expose usable codes and prevents rainbow-table lookup of a 6-digit space.
 **Decision**: Implement rate limiting as an Application abstraction (`IRateLimiter`) with a Redis
 backend using atomic `INCR` + `PEXPIRE` (Lua script) fixed-window counters:
 - Token issuance for registration/resend/sign-in/reset: 3 per 15 minutes per normalized email
-  (key includes purpose for audit clarity; spec default).
+  (key includes `OtpType` for audit clarity; spec default).
 - Email sign-in Step 1 failed attempts: 5 per 15 minutes per normalized email **and** per client
   IP; cleared after successful sign-in or window expiry; while limited, return a generic 429
   response without issuing tokens/sending email.
@@ -155,8 +167,8 @@ configured with trusted proxies.
   concurrent refreshes cannot mint two live tokens; the loser is rejected as reuse or retried
   once by the client's single-flight axios queue.
 - Access JWT validation includes session status check (session not revoked/expired) through a
-  lightweight in-request validation hook or cache-backed `sid` lookup, so sign-out/password reset
-  takes effect immediately even before the 15-minute access token expires.
+  lightweight in-request SQL validation hook, so sign-out/password reset takes effect immediately
+  even before the 15-minute access token expires.
 - Logout revokes only the current session (`FR-023`; multiple concurrent sessions allowed).
   Password reset revokes **all** sessions and all pending email tokens for the account
   (`FR-019`).
@@ -248,7 +260,7 @@ using MailKit with settings from configuration (`Email:SmtpHost/Port/User/Passwo
 Local/dev uses a logging/file sender that writes rendered emails to a local dev mailbox folder so no
 real email is needed; tests mock `IEmailSender`. Emails are rendered server-side in English and
 Egyptian Arabic (plain text + HTML, both languages included or selected by request `Accept-Language`
-/ persisted preference) with code, purpose, expiry minutes, and no other secrets. Sending happens
+/ persisted preference) with code, `OtpType`, expiry minutes, and no other secrets. Sending happens
 after the token row is committed; if delivery throws, mark the just-issued token `Superseded`/voided
 (no active code remains), record a failure audit event, return `Error.Failure("email_delivery_failed")`
 so the UI shows retry, and never activate/create a session for `VerifyRegistrationEmail` (not yet
@@ -414,7 +426,7 @@ test with Arrange/Act/Assert and `MethodName_Should_ExpectedBehavior_WhenConditi
 `[Theory]`/`[InlineData]` for invalid inputs. Cover:
 - registration validation, normalization, duplicate active email, pending-registration update,
   concurrent unique-email handling (simulated repository conflict), token supersession;
-- code expiry, wrong code, attempt lock, wrong purpose/email, single-use, resend rate limit;
+- code expiry, wrong code, attempt lock, wrong `OtpType`/email, single-use, resend rate limit;
 - Step 1 generic error for unknown email/wrong password/Google-only account, per-email/per-IP rate
   limit, reset on success; Step 2 token rules;
 - Google new account creation, returning link, linking to existing active/pending email, unverified
@@ -439,7 +451,8 @@ consistent with the spec.
 |----------|------------|
 | Backend framework version / scaffold | .NET 10, 4 Clean Architecture projects + xUnit test project |
 | How to use Microsoft Identity | Single Identity `User : IdentityUser<Guid>` with `Role` field (`UserRole`: Employee=1, Customer=2, Admin=3), managed through `UserManager<User>` + Identity EF stores (user-directed Domain dependency recorded in Complexity Tracking) |
-| How to implement 6-digit email codes | Persisted `EmailActionToken` with HMAC hash, purpose, expiry, attempts, supersession |
+| How to implement 6-digit email codes | Persisted `Otp` with `OtpType` (`VerifyEmail`, `EmailSignIn`, `ResetPassword`), HMAC hash, expiry, attempts, supersession, plus Redis OTP metadata cache |
+| Redis cache | `ICacheService`/`RedisCacheService` cache-aside for `cache:otp:{type}:{sha256(email)}` (hashed metadata only, TTL = expiry, SQL authoritative, cache errors fail open) |
 | Distributed rate limiting | Redis atomic counters via `IRateLimiter` + ASP.NET Core limiter for coarse IP throttle |
 | Session/token transport | JWT access (15m) + opaque rotating refresh (30d rolling) in HttpOnly/Secure/SameSite cookies; session status check; Origin validation |
 | Google sign-in | `Microsoft.AspNetCore.Authentication.Google` external handler + `UserManager` external logins via `SignInWithGoogle` |

@@ -1,0 +1,9 @@
+Continue signing in with Google
+
+Hi {{FULL_NAME}},
+
+Your HardwareEG account uses Google sign-in and has no email password. Go to the sign-in page and choose "Continue with Google" to access your account.
+
+No password reset code was issued for this request. If you didn't request a password reset, you can ignore this email.
+
+HardwareEG · Egypt · Prices in EGP

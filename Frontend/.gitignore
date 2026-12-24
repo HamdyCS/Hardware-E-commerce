@@ -27,12 +27,10 @@ dist-ssr
 .impeccable/hook.cache.json
 .impeccable/hook.pending.json
 .impeccable/config.local.json
-.impeccable/live/config.json
 .impeccable/live/server.json
 .impeccable/live/roots.json
 .impeccable/live/app-root.json
 .impeccable/live/inject-journal.json
-.impeccable/live/*-preview.html
 .impeccable/live/sessions/
 .impeccable/live/previews/
 .impeccable/live/annotations/

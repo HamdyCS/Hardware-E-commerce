@@ -62,7 +62,7 @@ email exists where the spec requires indistinguishability.
 | Action code length | 6 digits, numeric |
 | Action code expiry | 10 minutes |
 | Failed attempts per token | 5 (token becomes locked) |
-| Token issuance limit | 3 per 15 minutes per email + purpose |
+| Token issuance limit | 3 per 15 minutes per email + `OtpType` |
 | Sign-in Step 1 failed attempts | 5 per 15 minutes per email and per IP |
 | Password length | 8–128 characters |
 | Access token lifetime | 15 minutes |
@@ -120,7 +120,7 @@ session, updates `LastSignInAt`, records audit events.
 | Failure | Status | `code` |
 |---|---|---|
 | Malformed email/code | `400` | `validation_failed` + `errors` |
-| No matching pending code / wrong email / wrong purpose | `400` | `code_invalid` |
+| No matching pending OTP / wrong email / wrong `OtpType` | `400` | `code_invalid` |
 | Code expired | `400` | `code_expired` |
 | Code already used or superseded | `400` | `code_invalid` (clear message to request a new code) |
 | Too many failed attempts on this code | `400` | `code_locked` (detail explains a new code is required; no session/activation; visitor can request a new code) |
@@ -135,7 +135,7 @@ Body: `{ "email": string }`.
 - `202` `{ "status": "verification_sent", "expiresInSeconds": 600 }` for both existing pending and
   unknown emails (generic; no account enumeration for resend). For an existing pending account,
   earlier codes are superseded and a new code is emailed.
-- `429` `rate_limited` with `Retry-After` when the per-email + purpose token issuance limit is hit.
+- `429` `rate_limited` with `Retry-After` when the per-email + `OtpType` issuance limit is hit.
 - `500` `email_delivery_failed` if SMTP delivery fails for an existing pending account; voided token.
 
 ### 4. `POST /auth/sign-in/email` (Step 1)
@@ -159,7 +159,7 @@ Success `200`: same `{ "user": {...} }` shape as registration verify; sets sessi
 consumes the `EmailSignIn` token; creates session; records audit.
 
 Failures: same code error contract as `POST /auth/register/verify` (`validation_failed`,
-`code_invalid`, `code_expired`, `code_locked`). Wrong email, wrong purpose, expired, reused,
+`code_invalid`, `code_expired`, `code_locked`). Wrong email, wrong `OtpType`, expired, reused,
 tampered, or locked codes never grant access or create a session. The customer may restart at
 Step 1; a new Step 1 success supersedes any earlier sign-in code.
 
@@ -168,11 +168,11 @@ Step 1; a new Step 1 success supersedes any earlier sign-in code.
 Request a password reset code. Body: `{ "email": string }`.
 - Always `202` `{ "status": "reset_requested" }` for any syntactically valid email
   (registered, unregistered, or Google-only) to avoid account enumeration (`FR-018`, `US-01.1.2`).
-- For an active email-capable account: issue/supersede `PasswordReset` code and email it.
+- For an active email-capable account: issue/supersede `ResetPassword` code and email it.
 - For a Google-only active account: no reset code; send an informational email telling the customer
   to continue with Google (`FR-017`).
 - For unknown/pending email: no email, no token.
-- `429` `rate_limited` with `Retry-After` when the per-email + purpose issuance limit is exceeded
+- `429` `rate_limited` with `Retry-After` when the per-email + `OtpType` issuance limit is exceeded
   (generic).
 - Delivery failure is logged/audited; response stays `202` generic (retry path is repeating the
   request within the limit).
@@ -184,7 +184,7 @@ Body: `{ "email": string, "code": string, "newPassword": string }`.
 Success `200` `{ "status": "password_reset" }`:
 - updates password hash via `UserManager` (`RemovePasswordAsync` then `AddPasswordAsync`; only
   active email-capable accounts receive reset codes), consumes the reset token;
-- invalidates all other outstanding email action tokens for the account (`Superseded`);
+- invalidates all other outstanding OTPs for the account (`Superseded`) and removes their Redis cache entries;
 - revokes all active sessions and refresh tokens for the account;
 - does **not** create a session; the customer signs in with the new password;
 - records audit events.
@@ -306,7 +306,8 @@ permissions (`FR-016`, `NFR-06`).
 | Contract area | Backend unit tests (`Application.UnitTests.Authentication`) |
 |---|---|
 | Registration validation/normalization/duplicate/pending update | `RegisterCustomerTests`, `RegisterCustomerValidatorTests` |
-| Verification code lifecycle (expiry, lock, reuse, supersession, cross-purpose/email) | `VerifyRegistrationEmailTests`, `EmailActionTokenTests` |
+| Verification/OTP lifecycle (type enum, expiry, lock, reuse, supersession, cross-type/email) | `VerifyRegistrationEmailTests`, `OtpTests` |
+| OTP Redis cache (key/TTL/metadata only/miss fallback/invalidation/error fallback) | `OtpCacheTests`, `RedisCachingTests` |
 | Delivery failure handling | `RegisterCustomerTests` / `ResendRegistrationVerificationTests` with mocked `IEmailSender` |
 | Step 1 generic errors and rate limits | `SignInEmailStep1Tests`, `RateLimiterTests` |
 | Step 2 token-only access | `VerifyEmailSignInTokenTests` |

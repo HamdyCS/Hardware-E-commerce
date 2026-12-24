@@ -1,24 +1,29 @@
-import { FiCpu } from 'react-icons/fi'
-import { Button } from '@/components/ui/button'
+import { RouterProvider } from 'react-router'
+import { Toaster } from 'sonner'
+import { router } from '@/routes'
+import { useSessionBootstrap } from '@/hooks/useAuth'
+import { useAppSelector } from '@/store/hooks'
+
+function SessionBootstrapper() {
+  useSessionBootstrap()
+  return null
+}
 
 function App() {
+  const theme = useAppSelector((state) => state.ui.theme)
+
   return (
-    <main className="grid min-h-svh place-items-center bg-background p-6 text-foreground">
-      <section className="w-full max-w-md space-y-4 rounded-xl border bg-card p-6 text-card-foreground shadow-sm">
-        <FiCpu aria-hidden="true" className="size-6 text-primary" />
-        <div className="space-y-1">
-          <h1 className="text-xl font-semibold tracking-tight">
-            Hardware E-commerce
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Frontend scaffold is ready. No feature UI has been implemented yet.
-          </p>
-        </div>
-        <Button type="button" disabled>
-          Awaiting approved prototype
-        </Button>
-      </section>
-    </main>
+    <>
+      <SessionBootstrapper />
+      <RouterProvider router={router} />
+      <Toaster
+        position="top-center"
+        theme={theme}
+        richColors={false}
+        closeButton={false}
+        toastOptions={{ duration: 4000 }}
+      />
+    </>
   )
 }
 

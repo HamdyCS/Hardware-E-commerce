@@ -1,9 +1,47 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hardware E-commerce Platform</title>
+    <meta name="theme-color" content="#171512" />
+    <meta
+      name="description"
+      content="HardwareEG customer account: register, verify your email and sign in securely."
+    />
+    <title>HardwareEG — Register & sign in</title>
+    <script>
+      ;(function () {
+        var root = document.documentElement
+        var theme = null
+        var lang = null
+        try {
+          theme = window.localStorage.getItem('heg-theme')
+          lang = window.localStorage.getItem('heg-lang')
+        } catch (error) {
+          // Storage may be blocked; fall back to defaults below.
+        }
+        if (theme !== 'dark' && theme !== 'light') {
+          theme =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+        }
+        root.setAttribute('data-theme', theme)
+        var meta = document.querySelector('meta[name="theme-color"]')
+        if (meta) {
+          meta.setAttribute('content', theme === 'dark' ? '#0e0c0b' : '#171512')
+        }
+        if (lang === 'ar') {
+          root.lang = 'ar'
+          root.dir = 'rtl'
+          document.title = 'HardwareEG — إنشاء حساب وتسجيل الدخول'
+        } else {
+          root.lang = 'en'
+          root.dir = 'ltr'
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
